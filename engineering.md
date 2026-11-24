@@ -343,3 +343,30 @@ against — and a Starlette signature change had already broken this project onc
 a double slash, which Vercel redirects. Two verification runs were misread as
 auth failures before this was spotted; `follow_redirects=True` on diagnostic
 requests avoids it.
+
+
+## Phase 6 — Credential and transcript links
+
+**Admin PUT is a full replace.** `replace_row` sets every field of the In schema,
+so omitted optional fields reset to defaults (`issued_on` would become null).
+Updates must send the whole row.
+
+**Admin GET hides `display_order` and `is_published`.** `_serialise` uses the Out
+schemas, which don't include the `ContentMixin` columns, so a fetch-then-PUT
+can't preserve them — a `KeyError` on `display_order` exposed this. Not fixed yet.
+
+**Edge cache delays visible updates.** With `s-maxage=300` plus
+`stale-while-revalidate`, a data change shows after ~5 minutes and two requests.
+A query string (`/?v=n`) bypasses the cache when verifying.
+
+**No migrations; `create_all` won't add columns.** `transcript_url` on
+`education` was added by a manual `ALTER TABLE` on Neon, run before the deploy —
+the reverse order would make the education query fail until the column existed.
+
+
+## Phase 6 — Credential and transcript links
+
+**Tests need `DATABASE_URL` even though they never use it.** `app/db.py` builds
+the engine at import, so collection fails without the variable. A placeholder
+Postgres URL passed inline to pytest is enough — `create_engine` is lazy and
+conftest supplies SQLite — and keeps the test run away from Neon.

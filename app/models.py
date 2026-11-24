@@ -117,3 +117,4 @@ class Education(Base, ContentMixin):
     start_date: Mapped[dt.date | None] = mapped_column(Date)
     end_date: Mapped[dt.date | None] = mapped_column(Date)
     score: Mapped[str | None] = mapped_column(String(60))
+    transcript_url: Mapped[str | None] = mapped_column(String(500))

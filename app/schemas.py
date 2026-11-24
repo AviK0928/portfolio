@@ -82,6 +82,7 @@ class EducationOut(_Out):
     start_date: dt.date | None = None
     end_date: dt.date | None = None
     score: str | None = None
+    transcript_url: str | None = None
 
 
 class SectionOut[T](_Out):
@@ -175,3 +176,4 @@ class EducationIn(_In):
     start_date: dt.date | None = None
     end_date: dt.date | None = None
     score: str | None = None
+    transcript_url: str | None = None

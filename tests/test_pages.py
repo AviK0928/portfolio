@@ -55,6 +55,18 @@ def test_ready_section_renders_content_not_placeholder(client, session):
     assert "write-ahead log" not in projects
 
 
+def test_education_links_transcript_only_when_present(client, session):
+    session.add(models.Education(
+        institute="NSUT", degree="B.Tech",
+        transcript_url="https://drive.google.com/file/d/abc/view",
+    ))
+    session.add(models.Education(institute="School", degree="XII"))
+    session.commit()
+    edu = section_html(client.get("/").text, "education")
+    assert '<a href="https://drive.google.com/file/d/abc/view">Transcript</a>' in edu
+    assert edu.count("Transcript") == 1
+
+
 def test_unavailable_section_does_not_claim_empty(client, monkeypatch):
     """A failed query must never render as 'Coming soon'."""
     from app import repository

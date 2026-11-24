@@ -119,7 +119,7 @@
         <h3 class="entry__role">{{ ed.degree }}</h3>
         <p class="entry__dates">{{ ed.start_date|monthyear }} – {{ ed.end_date|monthyear }}</p>
       </div>
-      <p class="meta">{{ ed.institute }}{% if ed.score %} · {{ ed.score }}{% endif %}</p>
+      <p class="meta">{{ ed.institute }}{% if ed.score %} · {{ ed.score }}{% endif %}{% if ed.transcript_url %} · <a href="{{ ed.transcript_url }}">Transcript</a>{% endif %}</p>
     </li>
   {% endfor %}
   </ul>
