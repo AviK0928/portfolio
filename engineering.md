@@ -386,3 +386,11 @@ enabled for the project; without it the script 404s and nothing is recorded.
 **Tests need `DATABASE_URL` set.** `Settings.database_url` is required, so collection
 fails without it even though `conftest.py` swaps in SQLite. Run with
 `DATABASE_URL=sqlite:// python -m pytest`.
+
+**404 from the analytics script was FastAPI, not Vercel.** After deploy,
+`/_vercel/insights/script.js` returned 404 with a 22-byte `application/json` body,
+which is exactly FastAPI's `{"detail":"Not Found"}`. Vercel hadn't added the
+analytics route, so the request fell through to the Python function. Enabling
+Analytics and redeploying fixed it: the route only exists in deployments built
+after Analytics is enabled. Check: `curl -s -o /dev/null -w "%{http_code}
+%{content_type}"` on the script URL should give 200 with a JavaScript type.
