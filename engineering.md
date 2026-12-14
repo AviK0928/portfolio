@@ -370,3 +370,19 @@ the reverse order would make the education query fail until the column existed.
 the engine at import, so collection fails without the variable. A placeholder
 Postgres URL passed inline to pytest is enough — `create_engine` is lazy and
 conftest supplies SQLite — and keeps the test run away from Neon.
+
+
+## Phase 7 — Visitor analytics
+
+**Vercel Web Analytics via script tag.** Already on Vercel, free on Hobby, cookieless
+(no consent banner). No Next.js package needed — a plain `<script defer
+src="/_vercel/insights/script.js">` in `base.html` covers every page since all
+templates extend it. Hobby has a monthly event cap; on overrun collection pauses
+rather than billing.
+
+**Dashboard toggle is required.** `/_vercel/insights/*` only exists once Analytics is
+enabled for the project; without it the script 404s and nothing is recorded.
+
+**Tests need `DATABASE_URL` set.** `Settings.database_url` is required, so collection
+fails without it even though `conftest.py` swaps in SQLite. Run with
+`DATABASE_URL=sqlite:// python -m pytest`.

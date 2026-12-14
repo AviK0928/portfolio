@@ -93,3 +93,8 @@ def test_failure_copy_stays_plain(client, monkeypatch):
     assert "Temporarily unavailable" in projects
     assert "write-ahead log" not in projects
     assert "In the backlog" not in projects
+
+
+def test_index_includes_vercel_analytics(client):
+    body = client.get("/").text
+    assert '<script defer src="/_vercel/insights/script.js"></script>' in body
